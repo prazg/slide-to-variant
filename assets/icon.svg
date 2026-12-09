@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="icon-title">
+  <title id="icon-title">Slide-to-Variant Microscope &amp; Chromosome Icon</title>
+  <rect width="128" height="128" rx="24" fill="#070d18" />
+  <rect x="4" y="4" width="120" height="120" rx="20" fill="none" stroke="#1b2d48" stroke-width="2" />
+
+  <!-- Subtle grid reticle -->
+  <line x1="64" y1="16" x2="64" y2="112" stroke="#1b2d48" stroke-width="1.5" stroke-dasharray="3 4" />
+  <line x1="16" y1="64" x2="112" y2="64" stroke="#1b2d48" stroke-width="1.5" stroke-dasharray="3 4" />
+
+  <!-- Microscope optical ring (left half) -->
+  <circle cx="48" cy="58" r="24" fill="#0e192d" stroke="#38bdf8" stroke-width="3.5" />
+  <circle cx="48" cy="58" r="15" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3" />
+  <!-- H&E cellular rosette inside objective -->
+  <circle cx="48" cy="58" r="5" fill="#f472b6" opacity="0.85" />
+  <circle cx="39" cy="52" r="2.6" fill="#38bdf8" />
+  <circle cx="57" cy="52" r="2.6" fill="#38bdf8" />
+  <circle cx="40" cy="65" r="2.6" fill="#38bdf8" />
+  <circle cx="56" cy="65" r="2.6" fill="#38bdf8" />
+
+  <!-- Microscope stand / objective arm -->
+  <path d="M26 96 H72 M48 82 V96 M28 96 C24 96 22 92 22 86 C22 78 27 72 31 69" fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Sync bridge arrow -->
+  <path d="M74 58 H86" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" />
+  <polygon points="84,52 93,58 84,64" fill="#f59e0b" />
+
+  <!-- Chromosome & variant band (right half) -->
+  <g transform="translate(98, 62)">
+    <rect x="-7" y="-34" width="14" height="30" rx="7" fill="#0e192d" stroke="#38bdf8" stroke-width="3" />
+    <rect x="-7" y="4" width="14" height="34" rx="7" fill="#0e192d" stroke="#10b981" stroke-width="3" />
+    <circle cx="0" cy="0" r="5" fill="#f59e0b" />
+    <!-- Variant locus highlight band -->
+    <rect x="-6" y="-22" width="12" height="5" fill="#f472b6" />
+    <rect x="-6" y="18" width="12" height="5" fill="#38bdf8" />
+  </g>
+</svg>

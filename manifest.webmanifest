@@ -1,0 +1,20 @@
+{
+  "name": "Slide-to-Variant — Rare & Pediatric Brain Tumor Explorer",
+  "short_name": "Slide-to-Variant",
+  "description": "Zero-build, zero-PHI browser PWA synchronizing interactive H&E/IHC virtual whole-slide microscopy with chromosome CNV, exon-domain fusion/ITD, somatic variant VAF, Kaplan-Meier survival, and SQL cohort filtering across rare and pediatric CNS5 brain tumors.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070d18",
+  "theme_color": "#070d18",
+  "categories": ["medical", "science", "education"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

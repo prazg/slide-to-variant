@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Slide-to-Variant — Rare &amp; Pediatric Brain Tumor Histogenomic Explorer</title>
+  <meta
+    name="description"
+    content="Zero-build, zero-PHI browser PWA synchronizing virtual H&amp;E/IHC whole-slide microscopy with chromosome Log2 CNV, exon-domain structural fusions/ITDs, somatic variant VAF, Kaplan-Meier survival curves, and SQL cohort filtering across rare and pediatric WHO CNS5 brain tumors."
+  />
+  <meta name="author" content="Dr Prajwal Ghimire" />
+  <meta name="theme-color" content="#070d18" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Persistent Suite Navigation Bar -->
+  <nav id="suite-bar" class="prazg-suite-bar" aria-label="PrazG Open-Science Suite Navigation">
+    <div class="suite-bar-inner">
+      <a href="https://prazg.github.io/" class="suite-brand" target="_blank" rel="noopener noreferrer">
+        <span class="suite-brand-dot" aria-hidden="true"></span>
+        <span>prazg.github.io · Central Observatory</span>
+      </a>
+
+      <div class="suite-nav-links">
+        <a class="suite-nav-link" href="#cohort-deck-section">Workflows</a>
+        <a class="suite-nav-link" href="#workbench-section">Split-Screen Workbench</a>
+        <a class="suite-nav-link" href="#differential-section">Differential Matrix</a>
+        <a class="suite-nav-link" href="#tumor-board-section">Tumor-Board Card</a>
+        <a class="suite-nav-link" href="#references-section">References</a>
+      </div>
+
+      <div class="suite-bar-actions">
+        <span class="suite-samd-pill" title="Research &amp; Educational Software — Not a Medical Device">Non-SaMD · Zero-PHI</span>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle-btn"
+          aria-pressed="false"
+          aria-label="Switch to light ivory-slate theme"
+        >
+          <span id="theme-toggle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <line x1="12" y1="2" x2="12" y2="4.5" />
+              <line x1="12" y1="19.5" x2="12" y2="22" />
+              <line x1="4.9" y1="4.9" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.1" y2="19.1" />
+              <line x1="2" y1="12" x2="4.5" y2="12" />
+              <line x1="19.5" y1="12" x2="22" y2="12" />
+              <line x1="4.9" y1="19.1" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.1" y2="4.9" />
+            </svg>
+          </span>
+          <span id="theme-toggle-label">Light Theme</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Masthead & KPI Strip -->
+  <header id="hero" class="hero-section">
+    <div class="container">
+      <div class="hero-top-row">
+        <div>
+          <div class="hero-overline">
+            <span class="hero-overline-line" aria-hidden="true"></span>
+            <span>Integrated Histogenomic Teaching &amp; Research Workbench</span>
+          </div>
+          <h1 class="hero-title">Slide-to-Variant</h1>
+          <p class="hero-subtitle">Rare &amp; Pediatric Brain Tumor Histogenomic Explorer (WHO CNS5)</p>
+          <p class="hero-lead">
+            Synchronize interactive virtual H&amp;E/IHC whole-slide histopathology (1x–40x zoom, DAB nuclear/loss controls, ROI fly-to, local image &amp; IIIF streaming) side by side with genome-wide chromosome Log2 CNV, exon-domain structural fusions/ITDs, somatic variant VAF vs purity, and live Kaplan–Meier cohort survival.
+          </p>
+        </div>
+
+        <aside class="governance-card" aria-label="Non-SaMD and Zero-PHI Governance Notice">
+          <div class="governance-header">
+            <h2 class="governance-title">Governance &amp; Privacy Guard</h2>
+            <span class="governance-badge">Non-SaMD · Zero-PHI</span>
+          </div>
+          <p class="governance-copy">
+            <strong>100% browser-local execution:</strong> All cohort SQL queries, custom MAF/JSON parsing, local PNG/JPG slide inspection, and Kaplan–Meier statistics run solely inside client memory with zero external uploads. For research &amp; neuro-oncology education only; not certified Software as a Medical Device.
+          </p>
+        </aside>
+      </div>
+
+      <div class="kpi-grid" aria-label="Cohort Key Performance Indicators">
+        <div class="kpi-card" data-accent="cyan">
+          <div id="kpi-specimens-val" class="kpi-value">15</div>
+          <div class="kpi-label">Synchronized Specimens</div>
+          <div class="kpi-detail">OpenPBTA &amp; NCI IDC-grounded pediatric &amp; rare CNS profiles</div>
+        </div>
+        <div class="kpi-card" data-accent="emerald">
+          <div class="kpi-value">8</div>
+          <div class="kpi-label">WHO CNS5 Rare/Pediatric Entities</div>
+          <div class="kpi-detail">ZFTA/YAP1 EPN, H3K27M/EZHIP DMG, HGAP, MB subtypes, PA, PXA, DNET, MYB::QKI</div>
+        </div>
+        <div class="kpi-card" data-accent="amber">
+          <div class="kpi-value">4</div>
+          <div class="kpi-label">Genomic Tracks + K–M</div>
+          <div class="kpi-detail">Log2 CNV ideogram, exon-domain fusion/ITD, VAF lollipop &amp; survival</div>
+        </div>
+        <div class="kpi-card" data-accent="rose">
+          <div class="kpi-value">100%</div>
+          <div class="kpi-label">Browser-Local Zero-PHI</div>
+          <div class="kpi-detail">Zero external CDNs, offline PWA service worker &amp; local-only files</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 01: SQL & Morphology × Driver Cohort Filter Deck -->
+    <section id="cohort-deck-section" class="portal-section" aria-labelledby="cohort-deck-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">01 / Cohort Workflows &amp; SQL Query Deck</div>
+            <h2 id="cohort-deck-heading" class="section-title">SQL &amp; Morphology × Driver Cohort Filter Deck</h2>
+            <p class="section-subtitle">
+              Combine deterministic SQL <code>WHERE</code> predicates (press <code>/</code> to focus) with histopathologic morphology patterns and molecular driver classes, or import your own MAF-TSV / JSON cohort locally.
+            </p>
+          </div>
+          <span id="cohort-match-count" class="badge badge--cyan" aria-live="polite">15 / 15 specimens matching</span>
+        </div>
+
+        <div class="deck-panel">
+          <div class="sql-bar-row">
+            <div class="sql-input-wrap">
+              <label for="sql-input" class="field-label">SQL WHERE Predicate (e.g. fusion CONTAINS 'ZFTA' or median_os_months &gt; 60)</label>
+              <input
+                type="text"
+                id="sql-input"
+                class="text-input text-input--mono"
+                placeholder="driver = 'H3K27M' OR gene_class = 'EZHIP'"
+                autocomplete="off"
+                spellcheck="false"
+              />
+            </div>
+            <button type="button" id="sql-run-btn" class="btn btn--primary">Run SQL</button>
+            <button type="button" id="sql-clear-btn" class="btn">Clear</button>
+          </div>
+
+          <div id="sql-presets" class="sql-presets-row" role="group" aria-label="1-Click Preset SQL Queries"></div>
+          <div id="sql-status" class="sql-status-banner" aria-live="polite"></div>
+
+          <div class="facet-grid">
+            <div class="facet-box">
+              <div class="field-label">Histopathologic Morphology Pattern</div>
+              <div id="morphology-filter-group" class="pill-group" role="group" aria-label="Morphology pattern filter"></div>
+            </div>
+            <div class="facet-box">
+              <div class="field-label">Primary Genomic Driver Group</div>
+              <div id="driver-filter-group" class="pill-group" role="group" aria-label="Genomic driver filter"></div>
+            </div>
+          </div>
+
+          <div class="cohort-io-bar">
+            <div class="cohort-io-group">
+              <label for="cohort-import-input" class="file-upload-label">
+                <span>Import Custom MAF / TSV / CSV / JSON</span>
+                <input type="file" id="cohort-import-input" class="sr-only" accept=".json,.tsv,.maf,.csv,.txt" />
+              </label>
+              <button type="button" id="cohort-reset-btn" class="btn btn--sm">Restore Reference 15</button>
+            </div>
+            <div class="cohort-io-group">
+              <button type="button" id="export-tsv-btn" class="btn btn--sm">Export TSV (MAF)</button>
+              <button type="button" id="export-csv-btn" class="btn btn--sm">Export CSV</button>
+              <button type="button" id="export-json-btn" class="btn btn--sm">Export JSON</button>
+            </div>
+          </div>
+
+          <div class="specimen-strip-wrap">
+            <div class="field-label">Active Cohort Specimens (Click to synchronize Slide &amp; Genomic Tracks)</div>
+            <div id="specimen-list" class="specimen-strip" role="listbox" aria-label="Synchronized specimen selector"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Synchronized Split-Screen Workbench -->
+    <section id="workbench-section" class="portal-section" aria-labelledby="workbench-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">02 / Synchronized Histogenomic Split-Screen</div>
+            <h2 id="workbench-heading" class="section-title">Virtual WSI Microscope × Multi-Track Genomic Profile</h2>
+          </div>
+        </div>
+
+        <div class="active-banner" aria-live="polite">
+          <div class="active-banner-title">
+            <span id="active-specimen-id" class="active-banner-id">PBTA-EPN-ZFTA-01</span>
+            <span id="active-specimen-entity" class="active-banner-entity">Supratentorial ependymoma, ZFTA fusion-positive</span>
+          </div>
+          <div id="active-specimen-badges" class="active-banner-badges"></div>
+        </div>
+
+        <div class="workbench-grid">
+          <!-- Left Pane: Virtual H&E/IHC WSI Microscope -->
+          <div id="wsi-pane" class="pane-card">
+            <div class="pane-header">
+              <div>
+                <h3 class="pane-title">Virtual H&amp;E / IHC Whole-Slide Microscope</h3>
+                <div class="pane-subtitle">Wheel zoom (1x–40x) · Drag pan · Minimap click · Keyboard arrows / + / -</div>
+              </div>
+              <div class="wsi-zoom-group" role="group" aria-label="Magnification presets">
+                <button type="button" id="zoom-2x-btn" class="btn btn--sm">2x</button>
+                <button type="button" id="zoom-10x-btn" class="btn btn--sm">10x</button>
+                <button type="button" id="zoom-20x-btn" class="btn btn--sm">20x</button>
+                <button type="button" id="zoom-40x-btn" class="btn btn--sm">40x</button>
+                <button type="button" id="zoom-reset-btn" class="btn btn--sm">Reset</button>
+              </div>
+            </div>
+
+            <div class="wsi-controls-bar">
+              <div>
+                <label for="stain-select" class="field-label">Virtual Stain / IHC Channel</label>
+                <select id="stain-select" class="select-input"></select>
+              </div>
+            </div>
+            <div id="stain-summary" class="sql-status-banner"></div>
+
+            <div class="wsi-stage">
+              <canvas
+                id="wsi-canvas"
+                tabindex="0"
+                aria-label="Interactive virtual whole-slide microscopy viewport"
+              ></canvas>
+
+              <div class="wsi-hud-top">
+                <span id="zoom-readout" class="wsi-hud-pill">2.0x · H&amp;E</span>
+              </div>
+
+              <div class="wsi-scale-overlay">
+                <div id="scale-bar-label">500 μm</div>
+                <div id="scale-bar-line" style="height: 3px; width: 80px; background: #38bdf8; margin-top: 3px;"></div>
+              </div>
+
+              <div class="wsi-minimap-wrap">
+                <canvas id="wsi-minimap" width="304" height="204" aria-label="Whole-slide overview minimap"></canvas>
+              </div>
+            </div>
+
+            <div class="wsi-roi-panel">
+              <div class="field-label">Diagnostic Morphology Pins (Click to fly viewport to ROI)</div>
+              <div id="wsi-roi-pins" class="roi-pin-list"></div>
+            </div>
+
+            <div class="wsi-external-box">
+              <div id="wsi-dropzone" class="wsi-dropzone">
+                <span>Drop a local slide image (PNG/JPG/WebP) here for browser-local inspection, or choose a file:</span>
+                <div class="cohort-io-group">
+                  <label for="local-slide-input" class="file-upload-label">
+                    <span>Choose Local Slide Image</span>
+                    <input type="file" id="local-slide-input" class="sr-only" accept="image/png,image/jpeg,image/webp" />
+                  </label>
+                  <button type="button" id="clear-slide-btn" class="btn btn--sm">Restore Virtual Slide</button>
+                </div>
+              </div>
+
+              <div class="iiif-row">
+                <div>
+                  <label for="iiif-url-input" class="field-label">Optional External IIIF info.json / NCI IDC CDSA URL (CORS-dependent)</label>
+                  <input
+                    type="url"
+                    id="iiif-url-input"
+                    class="text-input text-input--mono"
+                    placeholder="https://example-idc-iiif.org/iiif/2/slide-id/info.json"
+                  />
+                </div>
+                <button type="button" id="load-iiif-btn" class="btn btn--sm">Load IIIF</button>
+              </div>
+              <div id="iiif-status" class="iiif-status" aria-live="polite">
+                Built-in procedural H&amp;E/IHC WSI engine active (zero network dependency).
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Pane: 4 Synchronized SVG Genomic & Survival Tracks -->
+          <div id="genome-pane" class="pane-card">
+            <div class="pane-header">
+              <div>
+                <h3 class="pane-title">Synchronized Genomic &amp; Survival Tracks</h3>
+                <div class="pane-subtitle">GRCh38 CNV · Exon-Domain Fusion/ITD · VAF Lollipop · Product-Limit K–M</div>
+              </div>
+            </div>
+
+            <div class="track-stack">
+              <div class="track-card">
+                <div class="track-header">
+                  <h4 class="track-title">Track 1 · Chromosome Log2 CNV Profile (chr1–22, X)</h4>
+                  <span class="track-meta">Amp &gt; +1.0 (Amber) · Homdel &lt; -1.2 (Rose)</span>
+                </div>
+                <svg id="cnv-track-svg" class="track-svg" role="img" aria-label="Genome-wide chromosome Log2 copy-number profile"></svg>
+                <div id="cnv-detail-box" class="track-detail-box"></div>
+              </div>
+
+              <div class="track-card">
+                <div class="track-header">
+                  <h4 class="track-title">Track 2 · Exon-Domain Structural Fusion / ITD / Driver Architecture</h4>
+                  <span class="track-meta">5' &amp; 3' Exons · Breakpoints · Retained Domains</span>
+                </div>
+                <svg id="fusion-track-svg" class="track-svg" role="img" aria-label="Exon-domain fusion and structural driver diagram"></svg>
+              </div>
+
+              <div class="track-card">
+                <div class="track-header">
+                  <h4 class="track-title">Track 3 · Somatic Variant Lollipop &amp; VAF vs Tumor Purity</h4>
+                  <span class="track-meta">Click any lollipop to inspect GRCh38 / HGVS / CIViC tier</span>
+                </div>
+                <svg id="lollipop-track-svg" class="track-svg" role="img" aria-label="Somatic variant lollipop and VAF track"></svg>
+                <div id="variant-detail-box" class="track-detail-box"></div>
+              </div>
+
+              <div class="track-card">
+                <div class="track-header">
+                  <h4 class="track-title">Track 4 · Kaplan–Meier Overall Survival (Active vs Baseline Cohort)</h4>
+                  <span class="track-meta">Emerald: Filtered Subset · Dashed: Full Baseline (N=15)</span>
+                </div>
+                <svg id="km-track-svg" class="track-svg" role="img" aria-label="Kaplan-Meier overall survival curve"></svg>
+                <div id="km-summary-box" class="track-detail-box"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Comparative Visual-Molecular Differential Matrix -->
+    <section id="differential-section" class="portal-section" aria-labelledby="differential-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">03 / Cross-Entity Histogenomic Differential</div>
+            <h2 id="differential-heading" class="section-title">Comparative Visual-Molecular Differential Matrix</h2>
+            <p class="section-subtitle">
+              Click any row in the active filtered matrix to synchronize the virtual WSI microscope, IHC panel, CNV ideogram, fusion diagram, and tumor-board sheet.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-scroll-wrap">
+          <table id="differential-table" class="differential-table">
+            <thead>
+              <tr>
+                <th scope="col">Specimen ID</th>
+                <th scope="col">WHO CNS5 Entity</th>
+                <th scope="col">Grade</th>
+                <th scope="col">Histology Pattern</th>
+                <th scope="col">Primary Driver / Fusion</th>
+                <th scope="col">CNV / Chromosomal Flags</th>
+                <th scope="col">Diagnostic IHC Panel</th>
+                <th scope="col">OS &amp; Methylation</th>
+              </tr>
+            </thead>
+            <tbody id="differential-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: 1-Page Printable Tumor-Board Histogenomic Card -->
+    <section id="tumor-board-section" class="portal-section" aria-labelledby="tumor-board-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">04 / Multidisciplinary Tumor-Board Handout</div>
+            <h2 id="tumor-board-heading" class="section-title">1-Page Printable Tumor-Board Histogenomic Card</h2>
+          </div>
+          <div class="tb-actions">
+            <span id="copy-status" class="copy-status" aria-live="polite"></span>
+            <button type="button" id="copy-md-btn" class="btn">Copy Markdown Summary</button>
+            <button type="button" id="print-card-btn" class="btn btn--primary">Print B&amp;W Card</button>
+          </div>
+        </div>
+
+        <article id="tumor-board-card" class="tumor-board-card" tabindex="-1" aria-label="Printable Tumor-Board Histogenomic Summary Card">
+          <div class="tb-header">
+            <div>
+              <div id="tb-specimen-id" class="tb-kicker">PBTA-EPN-ZFTA-01</div>
+              <h3 id="tb-diagnosis" class="tb-title">Supratentorial ependymoma, ZFTA fusion-positive (CNS WHO grade 3)</h3>
+              <div id="tb-demographics" class="pane-subtitle">8y F · Left frontal lobe</div>
+            </div>
+            <span class="badge badge--amber">Non-SaMD · Zero-PHI Educational Summary</span>
+          </div>
+
+          <div class="tb-body-grid">
+            <div class="tb-fields-grid">
+              <div class="tb-field">
+                <div class="tb-field-label">Histopathologic Morphology</div>
+                <div id="tb-morphology" class="tb-field-val"></div>
+              </div>
+              <div class="tb-field">
+                <div class="tb-field-label">Immunohistochemistry (IHC)</div>
+                <div id="tb-ihc" class="tb-field-val"></div>
+              </div>
+              <div class="tb-field">
+                <div class="tb-field-label">Molecular Driver &amp; Fusion</div>
+                <div id="tb-genomics" class="tb-field-val"></div>
+              </div>
+              <div class="tb-field">
+                <div class="tb-field-label">Copy-Number Profile</div>
+                <div id="tb-cnv" class="tb-field-val"></div>
+              </div>
+              <div class="tb-field">
+                <div class="tb-field-label">DNA Methylation Classification</div>
+                <div id="tb-methylation" class="tb-field-val"></div>
+              </div>
+              <div class="tb-field">
+                <div class="tb-field-label">Clinical Outcome &amp; Purity</div>
+                <div id="tb-survival" class="tb-field-val"></div>
+              </div>
+              <div class="tb-field tb-field--full">
+                <div class="tb-field-label">Integrated Histogenomic Interpretation</div>
+                <div id="tb-clinical-note" class="tb-field-val"></div>
+              </div>
+            </div>
+
+            <div class="tb-snapshot-box">
+              <div class="tb-field-label">Synchronized Microscopy Snapshot</div>
+              <img id="tb-snapshot-img" src="assets/icon.svg" alt="Current WSI microscopy field snapshot" />
+              <div class="pane-subtitle">Captures active stain &amp; viewport magnification</div>
+            </div>
+          </div>
+
+          <div class="tb-disclaimer">
+            <strong>Non-SaMD Governance Disclaimer:</strong> Slide-to-Variant displays de-identified reference profiles for neuro-oncology education and algorithmic research only. Not cleared or intended for clinical diagnosis or patient management.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 05: Peer-Reviewed Evidence & References -->
+    <section id="references-section" class="portal-section" aria-labelledby="references-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">05 / Primary Literature &amp; Infrastructure</div>
+            <h2 id="references-heading" class="section-title">Peer-Reviewed Evidence &amp; Reference Knowledgebases</h2>
+          </div>
+        </div>
+        <ul id="references-list" class="references-grid"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="portal-footer" class="portal-footer">
+    <div class="container">
+      <div class="samd-notice" role="note" aria-label="Non-SaMD Regulatory Notice">
+        <h2 class="samd-notice-title">Research &amp; Educational Open-Source Software — Non-SaMD Notice</h2>
+        <p>
+          Slide-to-Variant is a zero-build static Progressive Web App (PWA) hosted on GitHub Pages for academic neuropathology-genomics correlation and teaching. All local images, MAF/TSV/JSON files, and SQL filters execute solely in browser memory with zero network telemetry or PHI transmission.
+        </p>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dr Prajwal Ghimire · MIT License · Part of <a href="https://prazg.github.io/" target="_blank" rel="noopener noreferrer">prazg.github.io</a></span>
+        <span>Zero external CDNs · WCAG 2.1 AA Dark &amp; Light Themes · Offline PWA Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
